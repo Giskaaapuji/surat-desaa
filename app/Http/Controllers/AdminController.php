@@ -17,10 +17,25 @@ class AdminController extends Controller
         $totalSurat = Surat::count();
         $disetujui = Surat::where('status', 'disetujui')->count();
         $diproses = Surat::where('status', 'diproses')->count();
-        $ditolak = Surat::where('status', 'ditolak')->count();
+        $menunggu = Surat::where('status', 'menunggu')->count();
+        $selesai = Surat::where('status', 'selesai')->count();
 
-        return view('admin.dashboard', compact('totalSurat', 'disetujui', 'diproses', 'ditolak'));
+        return view('admin.dashboard', compact('totalSurat', 'disetujui', 'diproses', 'menunggu', 'selesai'));
     }
+// ==============================
+// 📮 PERMOHONAN MASUK
+// ==============================
+public function permohonan()
+{
+    $surats = Surat::orderByDesc('created_at')->get();
+
+    $total = $surats->count();
+    $menunggu = $surats->where('status', 'Menunggu')->count();
+    $proses = $surats->where('status', 'Diproses')->count();
+    $selesai = $surats->where('status', 'Selesai')->count();
+
+    return view('admin.permohonan', compact('surats', 'total', 'menunggu', 'proses', 'selesai'));
+}
 
     // ==============================
     // 📋 DATA SURAT
@@ -83,31 +98,32 @@ class AdminController extends Controller
         ]);
 
         // Generate preview HTML surat
-        $preview = view('pdf.surat-template', compact('surat'))->render();
+        $preview = view('admin.ttd-konfirmasi', compact('surat'))->render();
 
         return view('admin.ttd-konfirmasi', compact('surat', 'preview'))
             ->with('success', 'TTD berhasil diunggah. Silakan konfirmasi surat.');
     }
 
-    public function simpanTandaTangan(Request $request, $id)
-    {
-        $surat = Surat::findOrFail($id);
+   public function simpanTandaTangan(Request $request, $id)
+{
+    $surat = Surat::findOrFail($id);
 
-        // ubah status jadi disetujui
-        $surat->status = 'disetujui';
-        $surat->save();
+    // ubah status jadi selesai agar masuk riwayat warga
+    $surat->status = 'selesai';
+    $surat->save();
 
-        // generate file PDF surat
-        $pdf = Pdf::loadView('pdf.surat-template', compact('surat'));
-        $fileName = 'surat_' . $surat->id . '.pdf';
-        Storage::disk('public')->put('surat/' . $fileName, $pdf->output());
+    // generate file PDF surat
+    $pdf = Pdf::loadView('pdf.surat-template', compact('surat'));
+    $fileName = 'surat_' . $surat->id . '.pdf';
+    Storage::disk('public')->put('surat/' . $fileName, $pdf->output());
 
-        // simpan nama file ke database
-        $surat->update(['file_surat' => $fileName]);
+    // simpan nama file ke database
+    $surat->update(['file_surat' => $fileName]);
 
-        return redirect()->route('admin.ttddigital')
-            ->with('success', 'Surat berhasil dikonfirmasi dan disimpan ke riwayat warga!');
-    }
+    return redirect()->route('admin.datasurat')
+        ->with('success', 'Surat berhasil ditandatangani dan dipindahkan ke Data Surat!');
+}
+
 
     // ==============================
     // 👤 PROFIL ADMIN

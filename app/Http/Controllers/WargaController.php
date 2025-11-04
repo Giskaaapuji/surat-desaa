@@ -125,11 +125,11 @@ class WargaController extends Controller
 
    public function riwayat()
 {
-    $riwayat = Surat::where('user_id', auth()->id())
-                    ->where('status', 'disetujui')
-                    ->get();
+    $suratSelesai = Surat::where('user_id', auth()->id())
+        ->where('status', 'Selesai') // perhatikan kapitalnya sesuai data DB
+        ->get();
 
-    return view('warga.riwayat', compact('riwayat'));
+    return view('warga.riwayat', compact('suratSelesai'));
 }
 
 

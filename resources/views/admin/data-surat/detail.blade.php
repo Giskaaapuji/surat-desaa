@@ -207,7 +207,7 @@
                             </button>
                         </form>
                     @elseif($surat->status === 'Diproses')
-                        <form action="{{ route('admin.surat.update-status', $surat->id) }}" method="POST" class="space-y-3">
+                        <form action="{{ route('admin.surat.update_status', $surat->id) }}" method="POST" class="space-y-3">
                             @csrf
                             @method('PATCH')
                             <input type="hidden" name="status" value="Selesai">

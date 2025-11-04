@@ -137,7 +137,8 @@
                 <div class="text-center py-8">
                     <i class="fa-regular fa-folder-open text-gray-300 text-5xl mb-3"></i>
                     <p class="text-gray-500">Belum ada pengajuan surat</p>
-                    <a href="{{ route('warga.pilih-jenis-surat') }}" 
+                    <a href="{{ route('warga.buat_surat') }}"
+
                        class="inline-block mt-3 text-blue-600 text-sm font-medium hover:underline">
                         Ajukan Surat Sekarang →
                     </a>

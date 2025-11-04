@@ -124,7 +124,7 @@
                     </a>
                     
                     @if($s->status === 'Menunggu')
-                        <form action="{{ route('admin.surat.update-status', $s->id) }}" method="POST" class="flex-1">
+                        <form action="{{ route('admin.surat.update_status', $s->id) }}" method="POST" class="flex-1">
                             @csrf
                             @method('PATCH')
                             <input type="hidden" name="status" value="Diproses">
@@ -133,7 +133,7 @@
                             </button>
                         </form>
                     @elseif($s->status === 'Diproses')
-                        <form action="{{ route('admin.surat.update-status', $s->id) }}" method="POST" class="flex-1">
+                        <form action="{{ route('admin.surat.update_status', $s->id) }}" method="POST" class="flex-1">
                             @csrf
                             @method('PATCH')
                             <input type="hidden" name="status" value="Selesai">
@@ -245,7 +245,8 @@
         document.getElementById('loading').classList.remove('hidden');
         document.getElementById('surat-list').style.opacity = '0.5';
         
-        fetch(`{{ route('admin.permohonan') }}?status=${currentStatus}&search=${searchValue}`, {
+        fetch(`{{ route('admin.permohonan.index') }}?status=${currentStatus}&search=${searchValue}`, {
+
             headers: {
                 'X-Requested-With': 'XMLHttpRequest'
             }

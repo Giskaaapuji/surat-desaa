@@ -69,7 +69,7 @@
         <!-- Quick Actions -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             <a href="{{ route('admin.permohonan.index') }}" class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition group">
-
+    
                 <div class="flex items-center gap-4">
                     <div class="bg-blue-100 p-4 rounded-full group-hover:bg-blue-200 transition">
                         <i class="fa-solid fa-inbox text-blue-500 text-xl"></i>
